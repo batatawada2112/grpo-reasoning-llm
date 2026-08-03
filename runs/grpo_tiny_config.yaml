@@ -1,0 +1,24 @@
+model: Qwen/Qwen2.5-1.5B-Instruct
+train: true
+train_type: lora
+train_mode: grpo
+data: runs/grpo_data
+adapter_path: runs/grpo_1_5b_20/adapters
+num_layers: 8
+batch_size: 1
+iters: 20
+learning_rate: 1.0e-06
+group_size: 4
+max_completion_length: 384
+temperature: 0.9
+epsilon: 0.0001
+grpo_loss_type: grpo
+reward_functions: correctness_reward_fn,format_reward_fn,int_answer_reward_fn
+reward_functions_file: src/grpo_rewards.py
+reward_weights: "[2.0,0.5,0.5]"
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.0
+steps_per_report: 1
+save_every: 20

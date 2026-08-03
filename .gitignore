@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Hugging Face cache
+.cache/
+
+# Model checkpoints
+*.safetensors
+*.gguf
+*.bin
+
+# MLX generated adapters
+runs/*/adapters/
+
+# Ignore temporary training outputs
+runs/eval_*.json
+
+# Keep experiment results
+!runs/results/
+
+# Keep datasets
+!runs/grpo_data/
+!runs/sft_data/

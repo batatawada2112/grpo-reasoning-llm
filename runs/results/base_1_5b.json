@@ -1,0 +1,9 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": null,
+  "n": 200,
+  "accuracy": 0.605,
+  "format_adherence": 0.09,
+  "mean_resp_len_tokens": 221.3,
+  "median_resp_len_tokens": 212.0
+}

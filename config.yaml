@@ -1,0 +1,41 @@
+# Single source of truth for the whole project.
+model: Qwen/Qwen2.5-0.5B-Instruct   # 0.5B: chosen for 16GB unified memory
+task: gsm8k                          # gsm8k | countdown
+trainer: mlx-lm-lora                 # GRPO via mlx_lm_lora.train
+
+system_prompt: |
+  Respond in the following format:
+  <think>
+  ...your step-by-step reasoning...
+  </think>
+  <answer>
+  ...final answer only...
+  </answer>
+
+data:
+  train_limit: 2000     # subsample for laptop-scale
+  eval_limit: 200
+  max_prompt_tokens: 256
+
+grpo:
+  group_size: 4          # completions per prompt (mlx-lm-lora flag: --group-size)
+  max_gen_tokens: 384    # mlx-lm-lora flag: --max-completion-length
+  learning_rate: 1.0e-6
+  kl_coef: 0.04           # mlx-lm-lora flag: --beta
+  batch_prompts: 2
+  steps: 500
+  temperature: 0.9
+
+lora:
+  rank: 8
+  alpha: 16
+  dropout: 0.0
+
+reward:
+  correct: 2.0
+  format: 0.5
+  int_answer: 0.5
+
+logging:
+  wandb_project: r1-on-a-laptop
+  out_dir: runs

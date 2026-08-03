@@ -1,0 +1,13 @@
+model: Qwen/Qwen2.5-0.5B-Instruct
+train: true
+fine_tune_type: lora
+data: runs/sft_data
+adapter_path: runs/sft/adapters
+num_layers: 8
+batch_size: 2
+iters: 300
+learning_rate: 1.0e-05
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.0
