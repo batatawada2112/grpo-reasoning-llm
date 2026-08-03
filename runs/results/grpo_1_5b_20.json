@@ -2,7 +2,7 @@
   "model": "Qwen/Qwen2.5-1.5B-Instruct",
   "adapter": "runs/grpo_1_5b_20/adapters",
   "n": 200,
-  "accuracy": 0.605,
+  "accuracy": 0.638,
   "format_adherence": 0.08,
   "mean_resp_len_tokens": 226.4,
   "median_resp_len_tokens": 212.0
